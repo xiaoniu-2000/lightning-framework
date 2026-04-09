@@ -1,0 +1,8 @@
+torch>=2.2.0
+torchvision>=0.17.0
+pytorch-lightning>=2.2.0
+wandb>=0.17.0
+pyyaml>=6.0.1
+numpy>=1.26.0
+xarray>=2024.1.0
+netcdf4>=1.6.5

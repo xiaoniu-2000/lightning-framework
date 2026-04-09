@@ -1,0 +1,53 @@
+seed: 42
+
+trainer:
+  max_epochs: 5
+  accelerator: auto
+  devices: 1
+  precision: 32
+  log_every_n_steps: 10
+
+model:
+  base_channels: 32
+  bilinear: false
+  learning_rate: 0.001
+  weight_decay: 0.0001
+
+data:
+  data_dir: data/era5_daily
+  file_pattern: "*.nc"
+  input_variables: ["t2m", "u10", "v10", "msl"]
+  target_variables: ["t2m"]
+  history_days: 5
+  lead_days: 1
+  train_split: 0.7
+  val_split: 0.2
+  num_workers: 0
+  batch_size: 4
+  pin_memory: true
+  normalization:
+    t2m:
+      mean: 280.0
+      std: 15.0
+    u10:
+      mean: 0.0
+      std: 8.0
+    v10:
+      mean: 0.0
+      std: 8.0
+    msl:
+      mean: 101325.0
+      std: 1200.0
+
+logging:
+  project: lightning-era5-unet-template
+  run_name: unet-era5-daily-demo
+  save_dir: wandb
+  mode: online
+
+checkpoint:
+  dirpath: checkpoints
+  filename: unet-era5-{epoch:02d}-{val_loss:.4f}
+  monitor: val_loss
+  save_top_k: 1
+  mode: min
